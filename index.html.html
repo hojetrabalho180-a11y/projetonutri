@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto Nutri</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:white;overflow-x:hidden}
+nav{display:flex;justify-content:space-between;padding:15px 30px;background:#020617}
+.btn{background:#22c55e;padding:10px 18px;border:none;border-radius:8px;cursor:pointer;font-weight:bold}
+.btn:hover{background:#16a34a;transform:scale(1.05)}
+section{padding:60px 20px;text-align:center;opacity:1;transition:opacity 0.5s ease;}
+.hidden{opacity:0;display:none;transition:opacity 0.5s ease;}
+.cards,.antesDepois{display:flex;justify-content:center;flex-wrap:wrap;gap:20px}
+.card{background:#020617;padding:20px;width:260px;border-radius:12px;transition:transform 0.3s ease}
+.card:hover{transform:scale(1.05)}
+.antesDepois img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid #22c55e;box-shadow:0 0 15px #22c55e}
+input{padding:10px;margin:10px;width:80%}
+canvas{max-width:600px;margin:auto}
+.timer{font-size:28px;color:#22c55e;margin-top:10px}
+.fade-in{opacity:1;transition:opacity 0.5s ease;}
+.fade-out{opacity:0;transition:opacity 0.5s ease;}
+</style>
+</head>
+<body>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/5531999988596?text=Olá,%20quero%20começar" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#22c55e;color:white;padding:15px;border-radius:50%;">💬</a>
+
+<nav>
+<div>
+<strong>Projeto Nutri</strong>
+<span style="margin-left:10px;font-size:12px;"><span style="color:#22c55e;font-weight:bold;">Paola</span> • <span style="color:#22c55e;font-weight:bold;">Victor</span> • <span style="color:#22c55e;font-weight:bold;">Tulio</span></span>
+</div>
+<div style="display:flex;gap:10px;">
+<button id="btnVoltar" class="btn" onclick="voltarHome()" style="display:none;">⬅️ Voltar</button>
+<button class="btn" onclick="mostrarLogin()">Área do Aluno</button>
+</div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600&auto=format&fit=crop" alt="Treino fitness" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;box-shadow:0 0 20px #22c55e;display:block;margin:auto;">
+<h1>🔥 Transforme seu corpo em 30 dias</h1>
+<p>Acompanhamento nutricional + plano personalizado</p>
+<div class="timer" id="contador"></div>
+<div class="cards" style="margin-top:40px;">
+<div class="card">🥗 Dieta personalizada</div>
+<div class="card">🏋️ Treinos recomendados</div>
+<div class="card">📲 Suporte direto no WhatsApp</div>
+<div class="card">📊 Acompanhamento semanal</div>
+</div>
+<h2 style="margin-top:50px;">🔥 Mais de 1.000 alunos satisfeitos</h2>
+<p>Resultados reais comprovados diariamente</p>
+<div style="margin-top:30px;">
+<h3>🚨 Últimas vagas com desconto</h3>
+<p>Garanta seu acompanhamento agora antes que acabe</p>
+</div>
+<section>
+<h2>📲 Resultados dos Alunos</h2>
+<div class="antesDepois">
+<img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5">
+<img src="https://images.unsplash.com/photo-1599058917765-a780eda07a3e">
+<img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+</div>
+</section>
+</section>
+
+<!-- ANTES E DEPOIS -->
+<section>
+<h2>📸 Resultados Reais</h2>
+<div class="antesDepois">
+<div>
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop">
+<p><strong>João</strong><br>98kg → 82kg</p>
+</div>
+<div>
+<img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74">
+<p><strong>Maria</strong><br>85kg → 70kg</p>
+</div>
+</div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="hidden">
+<h2>Login</h2>
+<input type="text" id="email" placeholder="Usuário">
+<input type="password" id="password" placeholder="Senha">
+<button class="btn" onclick="login()">Entrar</button>
+</section>
+
+<!-- PAINEL -->
+<section id="painel" class="hidden">
+<h2>📊 Área do Aluno</h2>
+<div class="cards">
+<div class="card">
+<h3>📈 Evolução</h3>
+<input type="number" id="peso" placeholder="Digite seu peso">
+<button class="btn" onclick="salvarPeso()">Salvar</button>
+<canvas id="grafico"></canvas>
+</div>
+<div class="card">
+<h3>🔥 Dicas de Emagrecimento</h3>
+<p style="text-align:center;">
+💧 Beba 2L de água<br>🚫 Evite açúcar<br>🏋️ Treine 3x por semana<br>😴 Durma bem
+</p>
+</div>
+<div class="card">
+<h3>🥗 Dieta Personalizada</h3>
+<p id="dieta" style="text-align:center;">Digite seu peso para gerar sua dieta</p>
+</div>
+<div class="card">
+<h3>🏃 Atividades e Esportes</h3>
+<p style="text-align:center;">
+🏋️ Academia para ganho de massa<br>⚽ Futebol para queimar calorias<br>🏃 Corrida para emagrecimento rápido<br>🚴 Bike para resistência
+</p>
+<div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
+<img src="https://images.unsplash.com/photo-1517960413843-0aee8e2b3285?q=80&w=300" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #22c55e;">
+<img src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?q=80&w=300" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #22c55e;">
+<img src="https://images.unsplash.com/photo-1546484959-fc9a7d2d6f0f?q=80&w=300" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #22c55e;">
+</div>
+</div>
+</div>
+</section>
+
+<script>
+function mostrarLogin(){
+ document.getElementById('home').classList.add('fade-out');
+ setTimeout(()=>{
+   document.getElementById('home').style.display='none';
+   document.getElementById('login').style.display='block';
+   document.getElementById('login').classList.remove('fade-out');
+   document.getElementById('login').classList.add('fade-in');
+   document.getElementById('btnVoltar').style.display='inline-block';
+ },500);
+}
+
+function login(){
+ let email=document.getElementById("email").value;
+ let password=document.getElementById("password").value;
+ if(email=="admin"&&password=="1234"){
+   document.getElementById('login').classList.add('fade-out');
+   setTimeout(()=>{
+     document.getElementById("login").style.display='none';
+     document.getElementById("painel").style.display='block';
+     document.getElementById('painel').classList.add('fade-in');
+     document.getElementById('btnVoltar').style.display='inline-block';
+     carregarDados();
+   },500);
+ }else{alert("Login incorreto")}
+}
+
+function voltarHome(){
+ ['login','painel'].forEach(id=>{
+   let el=document.getElementById(id);
+   if(el.style.display!='none') el.classList.add('fade-out');
+ });
+ setTimeout(()=>{
+   document.getElementById('login').style.display='none';
+   document.getElementById('painel').style.display='none';
+   let home=document.getElementById('home');
+   home.style.display='block';
+   home.classList.remove('fade-out');
+   home.classList.add('fade-in');
+   document.getElementById('btnVoltar').style.display='none';
+ },500);
+}
+
+let dados=JSON.parse(localStorage.getItem('pesos'))||[];
+let chart;
+
+function salvarPeso(){
+ let peso=document.getElementById('peso').value;
+ let data=new Date().toLocaleDateString();
+ dados.push({valor:peso,data:data});
+ localStorage.setItem('pesos',JSON.stringify(dados));
+ desenharGrafico();
+ gerarDieta(peso);
+}
+
+function gerarDieta(peso){
+ let dieta="";
+ if(peso<70){ dieta = "🍳 Café: ovos + fruta<br>🍗 Almoço: frango + salada<br>🥗 Jantar: leve (proteína + legumes)";}
+ else if(peso<90){ dieta = "🍳 Café: ovos + aveia<br>🍛 Almoço: arroz + frango + salada<br>🥗 Jantar: proteína + legumes";}
+ else{ dieta = "☕ Café: ovos + café sem açúcar<br>🥗 Almoço: frango + salada (low carb)<br>🥦 Jantar: proteína + vegetais";}
+ document.getElementById('dieta').innerHTML=dieta;
+}
+
+function carregarDados(){desenharGrafico();}
+
+function desenharGrafico(){
+ let labels=dados.map(d=>d.data);
+ let valores=dados.map(d=>d.valor);
+ let ctx=document.getElementById('grafico').getContext('2d');
+ if(chart)chart.destroy();
+ chart=new Chart(ctx,{type:'line',data:{labels:labels,datasets:[{label:'Peso',data:valores}]}});
+}
+
+let tempo=600;
+setInterval(()=>{
+ let m=Math.floor(tempo/60);
+ let s=tempo%60;
+ document.getElementById("contador").innerHTML=`⏳ Oferta termina em ${m}:${s<10?'0':''}${s}`;
+ if(tempo>0)tempo--;
+},1000);
+</script>
+
+</body>
+</html>
